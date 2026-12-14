@@ -162,6 +162,57 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
+
+    /* FINAL PRICING VISIBILITY FIX */
+    .pricing-grid { display: grid !important; align-items: stretch !important; }
+    .price-card,
+    .price-card.featured {
+      display: flex !important;
+      flex-direction: column !important;
+      position: relative !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow: visible !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .price-card > * {
+      position: relative;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+    .price-card .popular { display: inline-block !important; }
+    .price-card .plan,
+    .price-card h3,
+    .price-card .price,
+    .price-card .price-note,
+    .price-card ul,
+    .price-card li,
+    .price-card .btn {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    .price-card .btn {
+      display: flex !important;
+      flex: 0 0 auto !important;
+      margin-top: 18px !important;
+    }
+    .price-card ul { flex: 0 0 auto !important; }
+    .price-card li { display: flex !important; white-space: normal !important; }
+    @media (max-width: 850px) {
+      .pricing-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      .price-card, .price-card.featured {
+        width: 100% !important;
+        padding: 27px 23px !important;
+      }
+    }
+
   </style>
   <script type="application/ld+json">
   {
@@ -301,4 +352,87 @@
 
           <article class="price-card featured">
             <span class="popular">Most requested</span>
-    
+            <div class="plan">02 / Business</div>
+            <h3>Business</h3>
+            <div class="price">₹4,999</div>
+            <p class="price-note">Starting price · one-time project fee</p>
+            <ul>
+              <li>Up to 5 pages</li>
+              <li>Services, menu or product section</li>
+              <li>Photo gallery</li>
+              <li>WhatsApp contact link</li>
+              <li>Mobile-friendly design</li>
+              <li>Basic on-page SEO setup</li>
+            </ul>
+            <a class="btn" href="mailto:VershStudio78@Gmail.com?subject=Business%20website%20enquiry">Enquire about Business ↗</a>
+          </article>
+
+          <article class="price-card">
+            <div class="plan">03 / Signature</div>
+            <h3>Premium</h3>
+            <div class="price">₹8,999</div>
+            <p class="price-note">Starting price · one-time project fee</p>
+            <ul>
+              <li>Up to 8 pages</li>
+              <li>Custom visual direction</li>
+              <li>Advanced visual details and motion</li>
+              <li>Enquiry form (where supported)</li>
+              <li>Basic SEO setup</li>
+              <li>Launch support</li>
+            </ul>
+            <a class="btn" href="mailto:VershStudio78@Gmail.com?subject=Premium%20website%20enquiry">Enquire about Premium ↗</a>
+          </article>
+        </div>
+        <p class="pricing-footnote">Prices are starting estimates and may change with the final scope. Domain registration, paid hosting or third-party services, ongoing maintenance, copywriting, photography, e-commerce and custom integrations are quoted separately where required. Final deliverables, timeline and payment milestones are agreed in writing before work begins.</p>
+      </div>
+    </section>
+
+    <section class="statement"><div class="wrap"><p>“A considered digital presence isn't decoration. It's <span>the start of trust.</span>”</p></div></section>
+
+    <section class="wrap cta" id="contact">
+      <div class="eyebrow">Have a project in mind?</div>
+      <h2>Let’s make your first impression count.</h2>
+      <p>Tell us a little about your business and what you want your website to do.</p>
+      <div class="actions"><a class="btn primary" href="mailto:VershStudio78@Gmail.com?subject=Website%20project%20enquiry">Enquire about a project ↗</a></div>
+      <div class="contact-details">
+        <span>Email: <a href="mailto:VershStudio78@Gmail.com">VershStudio78@Gmail.com</a></span>
+        <span>Call / WhatsApp: <a href="https://wa.me/919699985449">+91 96999 85449</a></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <strong>VÉRSH STUDIO</strong>
+    <span>Independent digital studio · © <span id="year"></span> VÉRSH Studio</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <script>
+    (function () {
+      const menuButton = document.getElementById("menuButton");
+      const nav = document.getElementById("nav");
+      const year = document.getElementById("year");
+
+      if (year) year.textContent = new Date().getFullYear();
+
+      if (menuButton && nav) {
+        menuButton.addEventListener("click", function () {
+          const isOpen = nav.classList.toggle("open");
+          menuButton.setAttribute("aria-expanded", String(isOpen));
+          menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+          menuButton.textContent = isOpen ? "×" : "☰";
+        });
+
+        nav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            nav.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation");
+            menuButton.textContent = "☰";
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
