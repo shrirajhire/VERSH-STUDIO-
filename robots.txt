@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shrirajhire.github.io/VERSH-STUDIO-/sitemap.xml
