@@ -80,6 +80,29 @@
     .contact-details{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:25px;font-size:12px;color:var(--muted)}
     .contact-details a{text-decoration:underline;text-underline-offset:4px}
     .footer{align-items:center}
+
+    /* Selected work portfolio */
+    .portfolio{background:#f0eee5;border-block:1px solid var(--line)}
+    .work-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+    .work-card{background:var(--white);border:1px solid var(--line);overflow:hidden}
+    .work-visual{min-height:270px;padding:28px;display:grid;place-items:center;position:relative;overflow:hidden}
+    .work-visual.brand-site{background:#e6e9dd}
+    .work-visual.brand-site:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #aab5a3;border-radius:50%;box-shadow:0 0 0 16px rgba(255,255,255,.16),0 0 0 34px rgba(255,255,255,.12)}
+    .work-mark{position:relative;z-index:1;font:clamp(38px,6vw,66px) var(--serif);letter-spacing:.04em;color:#263f30}
+    .work-visual.concept{background:#263f30;color:#f5f1e8}
+    .concept-sheet{width:min(100%,330px);border:1px solid rgba(245,241,232,.45);padding:25px;text-align:center;position:relative}
+    .concept-sheet small{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#d7c9a8}
+    .concept-sheet strong{display:block;font:38px var(--serif);font-weight:400;margin:15px 0}
+    .concept-sheet span{font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+    .work-info{padding:24px 26px 27px}
+    .work-type{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+    .work-info h3{font:27px var(--serif);font-weight:400;margin:9px 0 7px}
+    .work-info p{font-size:13px;color:var(--muted);margin:0;max-width:560px}
+    .work-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+    .work-tags span{border:1px solid var(--line);padding:6px 9px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .portfolio-note{font-size:11px;color:var(--muted);margin-top:22px}
+    @media(max-width:760px){.work-grid{grid-template-columns:1fr}.work-visual{min-height:230px}.work-info{padding:22px}}
+
     @media(max-width:850px){.pricing-grid{grid-template-columns:1fr;gap:14px}.price-card.featured{transform:none}.price-card{padding:27px 24px}.section{padding-top:85px;padding-bottom:85px}}
     @media(max-width:760px){.hero{min-height:auto;padding:68px 0 55px}.hero-art{min-height:330px}.section-head{margin-bottom:36px}.pricing-grid{gap:12px}.contact-details{flex-direction:column;align-items:center;gap:8px}}
 
@@ -89,7 +112,7 @@
   <header class="wrap topbar" id="home">
     <a class="brand" href="#home" aria-label="VÉRSH Studio home">VÉRSH<small>STUDIO</small></a>
     <button class="menu" id="menuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="nav" id="nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#approach">Our approach</a><a href="#pricing">Pricing</a><a href="#contact" class="nav-cta">Start a project ↗</a></nav>
+    <nav class="nav" id="nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#approach">Our approach</a><a href="#pricing">Pricing</a><a href="#contact" class="nav-cta">Start a project ↗</a></nav>
   </header>
   <main>
     <section class="wrap hero">
@@ -100,6 +123,37 @@
     <section class="wrap section" id="services"><div class="section-head"><div><div class="eyebrow">What we do</div><h2>Good businesses<br>deserve good websites.</h2></div><p class="section-intro">Your website is often the first impression. We make it count with clear messaging, considered design and a smooth experience on every screen.</p></div>
       <div class="services"><article class="service"><div class="num">01 / DESIGN</div><h3>Website design</h3><p>Distinctive layouts and visual direction shaped around your business and your customers.</p></article><article class="service"><div class="num">02 / BUILD</div><h3>Website development</h3><p>Responsive, easy-to-use websites built to look sharp on phones, tablets and desktops.</p></article><article class="service"><div class="num">03 / CARE</div><h3>Ongoing support</h3><p>Practical updates and maintenance to help keep your online presence current.</p></article></div>
     </section>
+
+    <section class="portfolio section" id="portfolio">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Selected work</div><h2>Thoughtful work.<br>Made with intent.</h2></div>
+          <p class="section-intro">A look at the design direction and digital experiences taking shape at VÉRSH Studio.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-visual brand-site"><div class="work-mark">VÉRSH</div></div>
+            <div class="work-info">
+              <div class="work-type">Studio project · Live website</div>
+              <h3>VÉRSH Studio</h3>
+              <p>Our own digital home: a refined, responsive studio website built to present services, explain the process and make enquiries simple.</p>
+              <div class="work-tags"><span>Brand identity</span><span>Web design</span><span>Responsive</span></div>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-visual concept"><div class="concept-sheet"><small>Independent concept study</small><strong>Good food.<br>Good company.</strong><span>A hospitality web direction</span></div></div>
+            <div class="work-info">
+              <div class="work-type">Concept exploration · Not commissioned</div>
+              <h3>Hospitality website concept</h3>
+              <p>An exploratory direction for a neighbourhood café website, focused on warm visual storytelling, clear menu discovery and easy contact.</p>
+              <div class="work-tags"><span>Concept design</span><span>Hospitality</span><span>Art direction</span></div>
+            </div>
+          </article>
+        </div>
+        <p class="portfolio-note">Concept work is clearly identified. Client projects will be added with permission as they are completed.</p>
+      </div>
+    </section>
+
     <section class="approach section" id="approach"><div class="wrap approach-grid"><div><div class="eyebrow">The VÉRSH approach</div><h2>Simple process.<br>Strong presence.</h2><p class="section-intro">No confusing process. Just clear communication and a website made with purpose.</p></div><div class="approach-list"><div class="step"><b>01</b><div><h3>Understand</h3><p>We learn about your business, audience and goals before shaping the direction.</p></div></div><div class="step"><b>02</b><div><h3>Design</h3><p>We create a considered look and structure that makes your offer easy to understand.</p></div></div><div class="step"><b>03</b><div><h3>Build & launch</h3><p>We build, refine and prepare your site to go live across devices.</p></div></div></div></div></section>
 
     <section class="pricing section" id="pricing">
@@ -146,25 +200,4 @@
             <p class="price-note">Starting price · one-time project fee</p>
             <ul>
               <li>Up to 8 pages</li>
-              <li>Custom visual direction</li>
-              <li>Advanced visual details and motion</li>
-              <li>Enquiry form (where supported)</li>
-              <li>Basic SEO setup</li>
-              <li>Launch support</li>
-            </ul>
-            <a class="btn" href="mailto:VershStudio78@Gmail.com?subject=Premium%20website%20enquiry">Enquire about Premium ↗</a>
-          </article>
-        </div>
-        <p class="pricing-footnote">Prices are starting estimates and may change with the final scope. Domain registration, paid hosting or third-party services, ongoing maintenance, copywriting, photography, e-commerce and custom integrations are quoted separately where required. Final deliverables, timeline and payment milestones are agreed in writing before work begins.</p>
-      </div>
-    </section>
-
-    <section class="statement"><div class="wrap"><p>“A considered digital presence isn't decoration. It's <span>the start of trust.</span>”</p></div></section>
-    <section class="wrap cta" id="contact"><div class="eyebrow">Have a project in mind?</div><h2>Let’s make your first impression count.</h2><p>Tell us a little about your business and what you want your website to do.</p><div class="actions"><a class="btn primary" href="mailto:VershStudio78@Gmail.com?subject=Website%20project%20enquiry">Enquire about a project ↗</a></div><div class="contact-details"><span>Email: <a href="mailto:VershStudio78@Gmail.com">VershStudio78@Gmail.com</a></span><span>Call / WhatsApp: <a href="https://wa.me/919699985449">+91 96999 85449</a></span></div></section>
-  </main>
-  <footer class="wrap footer"><strong>VÉRSH STUDIO</strong><span>Independent digital studio · © <span id="year"></span> VÉRSH Studio</span><a href="#home">Back to top ↑</a></footer>
-  <script>
-    const menuButton=document.getElementById('menuButton');const nav=document.getElementById('nav');menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');menuButton.textContent=open?'×':'☰';});nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');menuButton.textContent='☰';}));document.getElementById('year').textContent=new Date().getFullYear();
-  </script>
-</body>
-</html>
+              <li>Custom v
